@@ -1,0 +1,134 @@
+<!DOCTYPE html> <html> <head> <title>Pages</title> <style> body { margin: 0; height: 100vh; background: #0f0f1a; font-family: Arial, sans-serif; color: white; overflow: hidden; }
+    .page {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.5s ease;
+        pointer-events: none;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    button {
+        padding: 12px 18px;
+        margin: 8px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .back {
+        background: #444;
+    }
+
+    .envelope {
+        width: 180px;
+        height: 120px;
+        background: #ff4d6d;
+        position: relative;
+        cursor: pointer;
+        transition: 0.4s;
+    }
+
+    .envelope:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 90px solid transparent;
+        border-right: 90px solid transparent;
+        border-bottom: 60px solid #ff1f4d;
+    }
+
+    .envelope:hover {
+        transform: scale(1.05);
+    }
+
+    .letter {
+        max-width: 650px;
+        line-height: 1.6;
+        font-size: 15px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.8s ease;
+    }
+
+    .letter.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .flower {
+        position: absolute;
+        top: -40px;
+        font-size: 24px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+    .gallery {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 800px;
+    }
+
+    .gallery img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid white;
+    }
+</style>
+</head> <body> <div id="home" class="page active"> <h1>Jazmin</h1> <button onclick="go('page1')">Rushed Letter,,</button> <button onclick="go('page2')">Idunno, it's cool</button> <button onclick="go('page3')">Pictures that remind me of you</button> </div> <div id="page1" class="page"> <div id="envelope" class="envelope" onclick="openLetter()"></div>
+<div id="letter" class="letter">
+    I’ve been thinking about you a lot, and I want to put something into words properly.
+
+You mean more to me than I probably say out loud. Not in a loud or dramatic way. More in the quiet parts of my day.
+
+I notice the small things you do. The effort. The presence. The way you stay real.
+
+I just want you to know you matter to me more than you think. I love you always, in all ways Sungit!
+
+Love, Bulilit
+</div>
+
+<button class="back" onclick="go('home')">Back</button>
+</div> <div id="page2" class="page"> <h1>Flowers</h1> <button class="back" onclick="go('home')">Back</button> </div> <div id="page3" class="page"> <h1>Images</h1>
+<div class="gallery">
+    <img src="https://via.placeholder.com/300x300.png?text=Image+1">
+    <img src="https://via.placeholder.com/300x300.png?text=Image+2">
+    <img src="https://via.placeholder.com/300x300.png?text=Image+3">
+</div>
+
+<button class="back" onclick="go('home')">Back</button>
+</div> <script> function go(pageId) { document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); }); document.getElementById(pageId).classList.add('active'); } function openLetter() { document.getElementById("envelope").style.display = "none"; document.getElementById("letter").classList.add("show"); } function createFlower() { const flower = document.createElement("div"); flower.classList.add("flower"); flower.innerHTML = "🌸"; flower.style.left = Math.random() * 100 + "vw"; flower.style.animationDuration = (3 + Math.random() * 4) + "s"; flower.style.fontSize = (16 + Math.random() * 20) + "px"; document.getElementById("page2").appendChild(flower); setTimeout(() => { flower.remove(); }, 7000); } setInterval(createFlower, 300); </script> </body> </html>
